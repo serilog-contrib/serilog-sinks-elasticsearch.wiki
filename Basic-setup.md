@@ -1,4 +1,4 @@
-# Get started
+### Get started
 
 First make sure to install the package from nuget:
 
