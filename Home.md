@@ -25,3 +25,4 @@ Be aware that version 2 introduces some breaking changes.
 - The Exceptions recorded by Serilog are customer serialized into the Exceptions property which is an array instead of an object.
 - Inner exceptions are recorded in the same array but have an increasing depth parameter. So instead of nesting objects you need to look at this parameter to find the depth of the exception.
 - Do no longer use the mapping once provided in the Gist. The Sink can automatically create the right mapping for you, but this feature is disabled by default. We advice you to use it.
+- As there is no simple method extension that does not expect a complex type, it is not possible to use the appSettings reader for this. You need to register this sink via code.
