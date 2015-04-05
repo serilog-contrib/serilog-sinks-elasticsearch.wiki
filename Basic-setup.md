@@ -20,7 +20,7 @@ var loggerConfig = new LoggerConfiguration()
 var logger = loggerConfig.CreateLogger();
 ```
 
-The above code will register one sink, the Elasticsearch sink, with a reference to the ES server located on the localhost and port 9200. We also set the option **AutoRegisterTemplate ** to true. This will create the correct mapping for us at startup.
+The above code will register one sink, the Elasticsearch sink, with a reference to the ES server located on the localhost and port 9200. We also set the option **AutoRegisterTemplate** to true. This will create the correct mapping for us at startup.
 
 Next, we will write some events to Serilog.
 
