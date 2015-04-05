@@ -2,6 +2,10 @@ You need to pass in a configuration instance when registering the sink. In the c
 
 You can also pass in multiple addresses and the internal _Elasticsearch.net_ library will use all the addresses and connect to the first one responding. When this instance fails to respond it will automatically switch to the other ones listed. Use this to provide higher availability for your Elasticsearch endpoints. 
 
+```csharp
+var sink = new ElasticsearchSink(new ElasticsearchSinkOptions(new[] { new Uri("http://server1:9200"), new Uri("http://server2:9200") }));
+```
+
 ### Options
 
 You can set the following options in the `ElasticsearchSinkOptions` instance that you pass to the sink.
