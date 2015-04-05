@@ -8,16 +8,14 @@ The durability option allows you to store the events first in a disk buffer and 
 It is pretty easy to enable buffering locally. Just pass in the storage location like shown below.
 
 ```csharp
- var loggerConfig = new LoggerConfiguration()             
+var loggerConfig = new LoggerConfiguration()             
                .WriteTo.Elasticsearch(new ElasticsearchSinkOptions(new Uri("http://localhost:9200") ){
-                 AutoRegisterTemplate = true,
-                 BufferBaseFilename = "./logs/buffer"
+                   BufferBaseFilename = "./logs/buffer"
                });
 
- var logger = loggerConfig.CreateLogger();
-
+var logger = loggerConfig.CreateLogger();
 ```
 
 Whenever you now write events to the Serilog system, they will end up first in the /logs/ folder and are prefixed with the name buffer and have a unique date. The files will automatically be cleaned up. 
 
-> Do make sure that the process running the application has enough permissions to access this folder and create files.
+> Note: do make sure that the process running the application has enough permissions to access this folder and create, delete files.
