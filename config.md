@@ -1,0 +1,1 @@
+This page has moved to [[here|Configure-the-sink]].
