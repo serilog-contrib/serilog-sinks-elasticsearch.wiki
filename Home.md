@@ -15,6 +15,7 @@ The Serilog Elasticsearch sink project is a sink (basically a writer) for the Se
 - [Configuration options](config) which you can use.
 - How to use the [durability](durability) mode.
 - [Accessing](access-logs) the logs using Kibana.
+- See the [Change log](https://github.com/serilog/serilog-sinks-elasticsearch/blob/master/CHANGES.md).
 
 ### Breaking changes for version 2
 
