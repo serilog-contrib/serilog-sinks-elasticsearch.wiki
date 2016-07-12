@@ -6,6 +6,19 @@ You can also pass in multiple addresses and the internal _Elasticsearch.net_ lib
 var sink = new ElasticsearchSink(new ElasticsearchSinkOptions(new[] { new Uri("http://server1:9200"), new Uri("http://server2:9200") }));
 ```
 
+> **Note**: some of the options can be set using the appSettings reader.
+
+```xml
+  <appSettings>
+    <add key="serilog:using" value="Serilog.Sinks.Elasticsearch"/>
+    <add key="serilog:write-to:Elasticsearch.nodeUris" value="http://localhost:9200;http://remotehost:9200"/>
+    <add key="serilog:write-to:Elasticsearch.indexFormat" value="custom-index-{0:yyyy.MM}"/>
+    <add key="serilog:write-to:Elasticsearch.templateName" value="myCustomTemplate"/>
+  </appSettings>
+```
+
+With the appSettings configuration the nodeUris property is required. Multiple nodes can be specified using , or ; to separate them. All other properties are optional. 
+
 ### Options
 
 You can set the following options in the `ElasticsearchSinkOptions` instance that you pass to the sink.
