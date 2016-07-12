@@ -17,13 +17,3 @@ The Serilog Elasticsearch sink project is a sink (basically a writer) for the Se
 - [Accessing](access-logs) the logs using Kibana.
 - See the [Change log](https://github.com/serilog/serilog-sinks-elasticsearch/blob/master/CHANGES.md).
 
-### Breaking changes for version 2
-
-Be aware that version 2 introduces some breaking changes. 
-
-- The overloads have been reduced to a single Elasticsearch function in which you can pass an options object.
-- The namespace and function names are now Elasticsearch instead of ElasticSearch everywhere
-- The Exceptions recorded by Serilog are customer serialized into the Exceptions property which is an array instead of an object.
-- Inner exceptions are recorded in the same array but have an increasing depth parameter. So instead of nesting objects you need to look at this parameter to find the depth of the exception.
-- Do no longer use the mapping once provided in the Gist. The Sink can automatically create the right mapping for you, but this feature is disabled by default. We advice you to use it.
-- As there is no simple method extension that does not expect a complex type, it is not possible to use the appSettings reader for this. You need to register this sink via code.
