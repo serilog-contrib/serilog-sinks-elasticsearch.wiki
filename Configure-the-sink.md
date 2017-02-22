@@ -31,7 +31,7 @@ You can set the following options in the `ElasticsearchSinkOptions` instance tha
 | IndexFormat | logstash-{0:yyyy.MM.dd} | The index name formatter. A string.Format using the DateTimeOffset of the event is run over this string. |
 | TypeName | logevent | The default elasticsearch type name to use for the log events. |
 | BatchPostingLimit | 50 | The maximum number of events to post in a single batch. |
-| Period | 2000 | The time (in milliseconds) to wait between checking for event batches. |
+| Period | 2 | The time (in seconds) to wait between checking for event batches. |
 | FormatProvider | null | Supplies culture-specific formatting information. |
 | Connection |  | Allows you to override the connection used to communicate with elasticsearch. |
 | ConnectionTimeout | 60000 | The connection timeout (in milliseconds) when sending bulk operations to elasticsearch. |
