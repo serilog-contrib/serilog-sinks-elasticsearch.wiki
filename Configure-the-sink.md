@@ -31,12 +31,12 @@ You can set the following options in the `ElasticsearchSinkOptions` instance tha
 | IndexFormat | logstash-{0:yyyy.MM.dd} | The index name formatter. A string.Format using the DateTimeOffset of the event is run over this string. |
 | TypeName | logevent | The default elasticsearch type name to use for the log events. |
 | BatchPostingLimit | 50 | The maximum number of events to post in a single batch. |
-| Period | 2 | The time (in seconds) to wait between checking for event batches. |
+| Period | 2 seconds | The time (a timespan) to wait between checking for event batches. |
 | FormatProvider | null | Supplies culture-specific formatting information. |
 | Connection |  | Allows you to override the connection used to communicate with elasticsearch. |
-| ConnectionTimeout | 60000 | The connection timeout (in milliseconds) when sending bulk operations to elasticsearch. |
+| ConnectionTimeout | 5 seconds | The connection timeout (a timespan) when sending bulk operations to elasticsearch. |
 | InlineFields | False | When true fields will be written at the root of the json document. |
-| MinimumLogEventLevel | Verbose | The minimum log event level required in order to write an event to the sink. |
+| MinimumLogEventLevel | restrictedToMinimumLevel | The minimum log event level required in order to write an event to the sink. |
 | Serializer |  | When passing a serializer an unknown object will be serialized to object instead of relying on their ToString representation. |
 | ConnectionPool |  | The connectionpool describing the cluster to write event to. |
 | IndexDecider | (@event, offset) => string.Format(options.IndexFormat, offset) | Function to decide which index to write the LogEvent to. |
