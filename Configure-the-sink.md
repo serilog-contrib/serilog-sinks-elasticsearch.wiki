@@ -45,3 +45,4 @@ You can set the following options in the `ElasticsearchSinkOptions` instance tha
 | BufferLogShippingInterval | 5000 | The interval (in milliseconds) between checking the buffer files. |
 | CustomFormatter |  | Customizes the formatter used when converting log events into ElasticSearch documents. Please note that the formatter output must be valid JSON. |
 | CustomDurableFormatter |  | Customizes the formatter used when converting log events into the durable sink. Please note that the formatter output must be valid JSON. |
+| FormatStackTraceAsArray | False | When set to true the Exception StackTraceString property, which is a single string with all the Stack Trace lines, is replaced by a property called StackTrace, which is an array with all the Stack Trace lines split by  Environment.NewLine |
